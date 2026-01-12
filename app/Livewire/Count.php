@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Illuminate\View\View;
+use App\Models\User;
 
 class Count extends Component
 {
@@ -11,12 +12,21 @@ class Count extends Component
 
     public function render(): View
     {
-        return view('livewire.count');
+        return view('livewire.count', [
+            'users' => User::all(),
+        ]);
     }
 
-    public function toggle()
+    public function submit(): void 
     {
-        if($this->name[0] === str($this->name[0])->upper()->toString()) {
+        User::factory()->create([
+            'name' => $this->name,
+        ]);
+    }
+
+    public function toggle(string $type)
+    {
+        if($type === 'LOWER') {
             $this->name = str($this->name)->lower();
         } else {
             $this->name = str($this->name)->upper();

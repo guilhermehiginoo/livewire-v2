@@ -6,6 +6,12 @@
     </div>
 
     <div>
-        <x-primary-button wire:click="toggle">Toggle Case</x-primary-button>
+        <x-primary-button wire:click="toggle('UPPER')">UPPER</x-primary-button>
+        <x-primary-button wire:click="toggle('LOWER')">LOWER</x-primary-button>
+        <x-primary-button wire:click="submit">CREATE NEW USER</x-primary-button>
     </div>
+
+    @foreach($users as $user)
+        <div>{{ $user->name }}</div>
+    @endforeach
 </div>
