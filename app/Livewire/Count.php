@@ -5,10 +5,11 @@ namespace App\Livewire;
 use Livewire\Component;
 use Illuminate\View\View;
 use App\Models\User;
+use App\Livewire\Todo;
 
 class Count extends Component
 {
-    public ?string $name = 'Guilherme';
+    public string $name = 'Guilherme';
 
     public function render(): View
     {
@@ -24,12 +25,18 @@ class Count extends Component
         ]);
     }
 
+    public function send() 
+    {
+        $this->dispatch('changeName', name: $this->name)->to(Todo::class);
+    }
+
     public function toggle(string $type)
     {
         if($type === 'LOWER') {
-            $this->name = str($this->name)->lower();
+            $this->name = (string) str($this->name)->lower();
+
         } else {
-            $this->name = str($this->name)->upper();
+            $this->name = (string) str($this->name)->upper();
         }
     }   
 
